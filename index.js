@@ -22,6 +22,7 @@ export const Config = Schema.object({
   color: Schema.string()
     .default(ASSISTANT_TEXT_COLOR)
     .pattern(COLOR_PATTERN)
+    .volatile()
     .description('CSS color of assistant reply text in the dark theme (default rgb(190, 195, 202)).'),
 })
 
@@ -31,8 +32,8 @@ export const Config = Schema.object({
  * @param {{ color: string }} config Plugin configuration.
  */
 export function apply(ctx, config) {
-  const style = `body[data-ds-dark-theme] [data-chat-flow-kind="assistant-step"] { --dsw-alias-label-primary: ${config.color}; }`
   ctx.on('webserver/index-inject', (table) => {
+    const style = `body[data-ds-dark-theme] [data-chat-flow-kind="assistant-step"] { --dsw-alias-label-primary: ${config.color.get()}; }`
     table.push({ kind: 'style', text: style })
   })
 }

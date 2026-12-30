@@ -12,7 +12,7 @@ It changes the theme's primary text color only inside assistant reply nodes in t
 
 ## Install
 
-Requires DSH `^0.4.1-alpha.1`. Version 0.2.0 was tested with DSH `0.4.1-alpha.1`.
+Requires DSH `^0.4.1-alpha.1`. Version 0.3.0 was tested with DSH `0.4.1-alpha.1`.
 
 1. Clone this repository:
    ```sh
@@ -33,7 +33,7 @@ The plugin applies to the profile where it is installed. To remove it, disable o
 
 ## Configure
 
-The plugin has one configuration field, `color`, the CSS color of assistant reply text in the dark theme (default `rgb(190, 195, 202)`). Change it in DSH: open **Plugins**, open the configure action of the `dsh-assistant-text-tone` row (title "Soft assistant text"), and set `color`. Accepts a hex color, a CSS color function such as `rgb()` or `hsl()`, or a color name. DSH saves the value in the profile's configuration; the plugin reloads and injects the new color on the next page load.
+The plugin has one configuration field, `color`, the CSS color of assistant reply text in the dark theme (default `rgb(190, 195, 202)`). Change it in DSH: open **Plugins**, open the configuration of the `dsh-assistant-text-tone` row (title "Soft assistant text"), enter the color, and choose **Save**. Accepts a hex color, a CSS color function such as `rgb()` or `hsl()`, or a color name. The value is saved in the profile's configuration and takes effect on the next page load; DSH does not need to restart.
 
 ## How it works
 
@@ -47,7 +47,7 @@ body[data-ds-dark-theme] [data-chat-flow-kind="assistant-step"] {
 
 `body[data-ds-dark-theme]` limits the override to the dark theme. `[data-chat-flow-kind="assistant-step"]` selects the chat node that renders assistant replies. The custom property inherits to the reply text, which uses `var(--dsw-alias-label-primary)`.
 
-The plugin exports a `Config` schema with the `color` field. The default comes from the `ASSISTANT_TEXT_COLOR` constant in `index.js`; the default value is used when the profile sets no `color`.
+The plugin exports a `Config` schema with the volatile `color` field, and its client module registers the configuration form of the row on the Plugins page. The default comes from the `ASSISTANT_TEXT_COLOR` constant in `index.js`; the default value is used when the profile sets no `color`.
 
 ## Compatibility
 
@@ -67,7 +67,7 @@ DSH 在深色主題下用近乎純白的 `rgb(249, 250, 251)` 顯示助理回覆
 
 ### 安裝
 
-需要 DSH `^0.4.1-alpha.1`；0.2.0 版在 `0.4.1-alpha.1` 上測試過。
+需要 DSH `^0.4.1-alpha.1`；0.3.0 版在 `0.4.1-alpha.1` 上測試過。
 
 1. 先 clone 這個 repo：
    ```sh
@@ -88,7 +88,7 @@ dsh plugin --profile web add github:gosharplite/dsh-assistant-text-tone
 
 ### 設定
 
-外掛有一個設定欄位 `color`，也就是深色主題下助理回覆文字的 CSS 顏色（預設 `rgb(190, 195, 202)`）。在 DSH 的 **Plugins** 頁面，打開 `dsh-assistant-text-tone` 那一列（標題「Soft assistant text」）的設定，填入 `color`。可接受十六進位色碼、`rgb()` 或 `hsl()` 等 CSS 顏色函式，或顏色名稱。DSH 會把值存進 profile 的設定；外掛重新載入後，下一次開啟頁面就會套用新顏色。
+外掛有一個設定欄位 `color`，也就是深色主題下助理回覆文字的 CSS 顏色（預設 `rgb(190, 195, 202)`）。在 DSH 的 **Plugins** 頁面，打開 `dsh-assistant-text-tone` 那一列（標題「Soft assistant text」）的設定，填入顏色並按 **Save**。可接受十六進位色碼、`rgb()` 或 `hsl()` 等 CSS 顏色函式，或顏色名稱。值會存進 profile 的設定，下一次開啟頁面就會套用，不需要重啟 DSH。
 
 ### 限制
 
