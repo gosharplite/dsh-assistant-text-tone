@@ -21,6 +21,14 @@ Requires DSH `^0.4.1-alpha.1`. Version 0.1.0 was tested with DSH `0.4.1-alpha.1`
 2. In DSH, open **Plugins** and choose **Add plugin**, then select the cloned directory.
 3. Reload the DSH page. On a profile without configuration hot reload, restart DSH after installation.
 
+Alternatively, install from GitHub with the CLI:
+
+```sh
+dsh plugin --profile web add github:gosharplite/dsh-assistant-text-tone
+```
+
+Reload the DSH page afterwards; on a profile without configuration hot reload, restart DSH.
+
 The plugin applies to the profile where it is installed. To remove it, disable or remove the bundle in **Plugins**.
 
 ## How it works
@@ -63,6 +71,14 @@ DSH 在深色主題下用近乎純白的 `rgb(249, 250, 251)` 顯示助理回覆
    ```
 2. 在 DSH 的 **Plugins** 頁面選 **Add plugin**，選擇 clone 下來的目錄。
 3. 重新整理 DSH 頁面；如果該 profile 沒有設定熱重載，則重啟 DSH。
+
+也可以用 CLI 直接從 GitHub 安裝：
+
+```sh
+dsh plugin --profile web add github:gosharplite/dsh-assistant-text-tone
+```
+
+安裝後重新整理 DSH 頁面；如果該 profile 沒有設定熱重載，則重啟 DSH。
 
 外掛會套用到安裝它的那個 profile。要移除時，在 **Plugins** 停用或移除這個 bundle。
 
