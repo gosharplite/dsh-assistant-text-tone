@@ -12,7 +12,7 @@ It changes the theme's primary text color only inside assistant reply nodes in t
 
 ## Install
 
-Requires DSH `^0.4.1-alpha.1`. Version 0.3.0 was tested with DSH `0.4.1-alpha.1`.
+Requires DSH `^0.4.1-alpha.1`. Version 0.4.0 was tested with DSH `0.4.1-alpha.1`.
 
 1. Clone this repository:
    ```sh
@@ -33,7 +33,7 @@ The plugin applies to the profile where it is installed. To remove it, disable o
 
 ## Configure
 
-The plugin has one configuration field, `color`, the CSS color of assistant reply text in the dark theme (default `rgb(190, 195, 202)`). Change it in DSH: open **Plugins**, open the configuration of the `dsh-assistant-text-tone` row (title "Soft assistant text"), enter the color, and choose **Save**. Accepts a hex color, a CSS color function such as `rgb()` or `hsl()`, or a color name. The value is saved in the profile's configuration and takes effect on the next page load; DSH does not need to restart.
+The plugin has one configuration field, `color`, the CSS color of assistant reply text in the dark theme (default `rgb(190, 195, 202)`). Change it in DSH: open **Plugins**, open **Soft assistant text**, show its **Settings** tab, enter the color under "Assistant reply color", and choose **Save**. The same form is on the row's configuration page. Accepts a hex color, a CSS color function such as `rgb()` or `hsl()`, or a color name. The value is saved in the profile's configuration and takes effect on the next page load; DSH does not need to restart.
 
 ## How it works
 
@@ -67,7 +67,7 @@ DSH 在深色主題下用近乎純白的 `rgb(249, 250, 251)` 顯示助理回覆
 
 ### 安裝
 
-需要 DSH `^0.4.1-alpha.1`；0.3.0 版在 `0.4.1-alpha.1` 上測試過。
+需要 DSH `^0.4.1-alpha.1`；0.4.0 版在 `0.4.1-alpha.1` 上測試過。
 
 1. 先 clone 這個 repo：
    ```sh
@@ -88,7 +88,7 @@ dsh plugin --profile web add github:gosharplite/dsh-assistant-text-tone
 
 ### 設定
 
-外掛有一個設定欄位 `color`，也就是深色主題下助理回覆文字的 CSS 顏色（預設 `rgb(190, 195, 202)`）。在 DSH 的 **Plugins** 頁面，打開 `dsh-assistant-text-tone` 那一列（標題「Soft assistant text」）的設定，填入顏色並按 **Save**。可接受十六進位色碼、`rgb()` 或 `hsl()` 等 CSS 顏色函式，或顏色名稱。值會存進 profile 的設定，下一次開啟頁面就會套用，不需要重啟 DSH。
+外掛有一個設定欄位 `color`，也就是深色主題下助理回覆文字的 CSS 顏色（預設 `rgb(190, 195, 202)`）。在 DSH 的 **Plugins** 頁面打開 **Soft assistant text**，切到 **Settings** 分頁，在「助理回覆顏色」填入顏色並按 **Save**；該列自己的設定頁也有同一個表單。可接受十六進位色碼、`rgb()` 或 `hsl()` 等 CSS 顏色函式，或顏色名稱。值會存進 profile 的設定，下一次開啟頁面就會套用，不需要重啟 DSH。
 
 ### 限制
 

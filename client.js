@@ -5,7 +5,9 @@ window.__ModuleLoader__.load({
     const h = React.createElement
 
     const NS = 'assistantTextTone'
-    const KEY = 'dsh-assistant-text-tone#assistant-text-tone'
+    const NAMESPACE = 'assistant-text-tone'
+    const PACKAGE = 'dsh-assistant-text-tone'
+    const ROW_KEY = 'dsh-assistant-text-tone#assistant-text-tone'
     const DEFAULT_COLOR = 'rgb(190, 195, 202)'
     const COLOR_PATTERN = /^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|[a-zA-Z][a-zA-Z\d-]*\([\w\d.,%\s/+-]*\)|[a-zA-Z]+)$/
 
@@ -19,6 +21,7 @@ window.__ModuleLoader__.load({
       saved: 'Saved',
       refused: 'The Host refused this value.',
       failed: 'Could not save the color.',
+      loading: 'Loading…',
       unavailable: 'This configuration is not available right now.',
     }
 
@@ -32,6 +35,7 @@ window.__ModuleLoader__.load({
       saved: '已儲存',
       refused: '主機拒絕了這個值。',
       failed: '無法儲存顏色。',
+      loading: '載入中…',
       unavailable: '目前無法使用這項設定。',
     }
 
@@ -53,19 +57,21 @@ window.__ModuleLoader__.load({
     }
 
     function ColorSettings(props) {
-      const { t, view, form } = props
-      const snapshot = form === undefined ? undefined : form.state
-      const value = snapshot && snapshot.value
+      const { t, view, toneForm } = props
+      const snapshot = React.useSyncExternalStore(
+        React.useCallback((listener) => toneForm.subscribe(listener), [toneForm]),
+        () => toneForm.getSnapshot(),
+      )
+      const value = snapshot.value
       const accepted = value && typeof value.color === 'string' ? value.color : DEFAULT_COLOR
-      const revision = snapshot ? snapshot.revision : undefined
+      const revision = snapshot.revision
       const [draft, setDraft] = React.useState(accepted)
       const [status, setStatus] = React.useState('')
       React.useEffect(() => { setDraft(accepted) }, [accepted, revision])
 
       if (view === 'summary') return h('span', null, t('summary'))
-      if (form === undefined || snapshot === undefined || snapshot.status === 'unavailable') {
-        return h('p', { style: { margin: 0 } }, t('unavailable'))
-      }
+      if (snapshot.status === 'unavailable') return h('p', { style: { margin: 0 } }, t('unavailable'))
+      if (snapshot.status !== 'ready') return h('p', { style: { margin: 0 } }, t('loading'))
 
       const text = draft.trim()
       const valid = COLOR_PATTERN.test(text)
@@ -76,7 +82,7 @@ window.__ModuleLoader__.load({
         if (disabled) return
         setStatus('saving')
         try {
-          const acceptedByHost = await form.mutate([{ op: 'set', path: ['color'], value: text }], revision)
+          const acceptedByHost = await toneForm.mutate([{ op: 'set', path: ['color'], value: text }], revision)
           setStatus(acceptedByHost ? 'saved' : 'refused')
         } catch (_error) {
           setStatus('failed')
@@ -109,14 +115,26 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'locale'],
+      inject: ['slots', 'locale', 'configForms'],
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, { en, zh }))
-        ctx.slots.inject('plugins.row.config', () => ctx.slots.register({
-          name: 'plugins.row.config',
-          key: KEY,
-          locale: NS,
-        }, ColorSettings))
+        const toneForm = ctx.configForms.get(NAMESPACE)
+        const injectFace = () => ({ toneForm })
+        ctx.effect(() => ctx.configForms.whileServed([NAMESPACE], () => {
+          const offBundle = ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
+            name: 'plugins.bundle.config',
+            key: PACKAGE,
+            locale: NS,
+            inject: injectFace,
+          }, ColorSettings))
+          const offRow = ctx.slots.inject('plugins.row.config', () => ctx.slots.register({
+            name: 'plugins.row.config',
+            key: ROW_KEY,
+            locale: NS,
+            inject: injectFace,
+          }, ColorSettings))
+          return () => { offBundle(); offRow() }
+        }))
       },
     }
   },

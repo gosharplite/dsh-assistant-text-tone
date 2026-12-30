@@ -1,6 +1,6 @@
 {
   "name": "dsh-assistant-text-tone",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Softens assistant reply text in the DSH Web UI dark theme, with a configurable color.",
   "license": "MIT",
   "type": "module",
