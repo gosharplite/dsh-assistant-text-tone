@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Soft assistant text",
-    "description": "Softens assistant reply text in the dark theme. Other interface text and user messages keep the theme color."
+    "description": "Softens assistant reply text in the dark theme. The color is set in the plugin configuration; other interface text and user messages keep the theme color."
   }
 }

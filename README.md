@@ -6,13 +6,13 @@ An unofficial third-party plugin for DeepSeek Harness (DSH) that softens assista
 
 ## What it does
 
-DSH renders assistant replies with the theme's primary text token. In the dark theme, that token is nearly white (`rgb(249, 250, 251)`). This plugin overrides the token inside assistant reply nodes so those replies use a softer gray, `rgb(190, 195, 202)`.
+DSH renders assistant replies with the theme's primary text token. In the dark theme, that token is nearly white (`rgb(249, 250, 251)`). This plugin overrides the token inside assistant reply nodes so those replies use a softer gray; the color is configurable (default `rgb(190, 195, 202)`).
 
 It changes the theme's primary text color only inside assistant reply nodes in the dark theme. User messages and other interface text keep the theme color. The plugin injects CSS and makes no network requests, collects no data, and does not change the session log, model requests, or user files.
 
 ## Install
 
-Requires DSH `^0.4.1-alpha.1`. Version 0.1.0 was tested with DSH `0.4.1-alpha.1`.
+Requires DSH `^0.4.1-alpha.1`. Version 0.2.0 was tested with DSH `0.4.1-alpha.1`.
 
 1. Clone this repository:
    ```sh
@@ -31,6 +31,10 @@ Reload the DSH page afterwards; on a profile without configuration hot reload, r
 
 The plugin applies to the profile where it is installed. To remove it, disable or remove the bundle in **Plugins**.
 
+## Configure
+
+The plugin has one configuration field, `color`, the CSS color of assistant reply text in the dark theme (default `rgb(190, 195, 202)`). Change it in DSH: open **Plugins**, open the configure action of the `dsh-assistant-text-tone` row (title "Soft assistant text"), and set `color`. Accepts a hex color, a CSS color function such as `rgb()` or `hsl()`, or a color name. DSH saves the value in the profile's configuration; the plugin reloads and injects the new color on the next page load.
+
 ## How it works
 
 The package is a Host-only DSH bundle. Its Host plugin listens for the Web server's `webserver/index-inject` event and adds this style to the page:
@@ -43,7 +47,7 @@ body[data-ds-dark-theme] [data-chat-flow-kind="assistant-step"] {
 
 `body[data-ds-dark-theme]` limits the override to the dark theme. `[data-chat-flow-kind="assistant-step"]` selects the chat node that renders assistant replies. The custom property inherits to the reply text, which uses `var(--dsw-alias-label-primary)`.
 
-The tone is fixed in `index.js` (`ASSISTANT_TEXT_COLOR`). Changing it is currently a source edit followed by reinstalling the bundle.
+The plugin exports a `Config` schema with the `color` field. The default comes from the `ASSISTANT_TEXT_COLOR` constant in `index.js`; the default value is used when the profile sets no `color`.
 
 ## Compatibility
 
@@ -59,11 +63,11 @@ MIT
 
 這是一個 DeepSeek Harness（DSH）的第三方外掛，用來把 DSH Web UI 深色主題下 AI 助理的回覆文字調柔和一點。
 
-DSH 在深色主題下用近乎純白的 `rgb(249, 250, 251)` 顯示助理回覆。這個外掛只針對 assistant 回覆所在的聊天節點，把主要文字顏色改成 `rgb(190, 195, 202)`；使用者訊息與其他介面文字維持原本的主題顏色。外掛只注入 CSS，不連網、不收集資料，也不會改動 session log、模型請求或使用者檔案。
+DSH 在深色主題下用近乎純白的 `rgb(249, 250, 251)` 顯示助理回覆。這個外掛只針對 assistant 回覆所在的聊天節點，把主要文字顏色改成柔和的灰色，顏色可設定（預設 `rgb(190, 195, 202)`）；使用者訊息與其他介面文字維持原本的主題顏色。外掛只注入 CSS，不連網、不收集資料，也不會改動 session log、模型請求或使用者檔案。
 
 ### 安裝
 
-需要 DSH `^0.4.1-alpha.1`；0.1.0 版在 `0.4.1-alpha.1` 上測試過。
+需要 DSH `^0.4.1-alpha.1`；0.2.0 版在 `0.4.1-alpha.1` 上測試過。
 
 1. 先 clone 這個 repo：
    ```sh
@@ -82,6 +86,10 @@ dsh plugin --profile web add github:gosharplite/dsh-assistant-text-tone
 
 外掛會套用到安裝它的那個 profile。要移除時，在 **Plugins** 停用或移除這個 bundle。
 
+### 設定
+
+外掛有一個設定欄位 `color`，也就是深色主題下助理回覆文字的 CSS 顏色（預設 `rgb(190, 195, 202)`）。在 DSH 的 **Plugins** 頁面，打開 `dsh-assistant-text-tone` 那一列（標題「Soft assistant text」）的設定，填入 `color`。可接受十六進位色碼、`rgb()` 或 `hsl()` 等 CSS 顏色函式，或顏色名稱。DSH 會把值存進 profile 的設定；外掛重新載入後，下一次開啟頁面就會套用新顏色。
+
 ### 限制
 
-這個版本的文字顏色固定在 `index.js` 的 `ASSISTANT_TEXT_COLOR`；要換顏色目前需要改原始碼再重新安裝。外掛依賴 DSH 的 `webserver/index-inject` 事件與 `data-chat-flow-kind="assistant-step"` 屬性，未來的 DSH 版本如果改了這些介面，外掛也需要跟著更新。
+外掛依賴 DSH 的 `webserver/index-inject` 事件與 `data-chat-flow-kind="assistant-step"` 屬性，未來的 DSH 版本如果改了這些介面，外掛也需要跟著更新。
